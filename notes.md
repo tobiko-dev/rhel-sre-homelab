@@ -264,7 +264,10 @@ Upgraded:
 Complete!
 ```
 tzdata - a *updates* to version b<br>
-tz = time zone
+tz = time zone database of entire world and daylight savings
+
+Fingerprint: 21CB 256A E16F C54C 6E65 2949 702D 426D 350D 275D<br>
+this is to make sure that this is a legitimate release, not maliciously modified
 
 ```
 [tobiko@localhost ~]$ sudo dnf history
@@ -330,3 +333,22 @@ ID     | Command line                     | Date and time    | Action(s)      | 
      1 |                                  | 2026-07-06 20:11 | Install        | 1182 >E
 ```
 successful downgrade, and history will only append, showing every action - including downgrades or removal
+
+```
+[tobiko@localhost ~]$ dnf history info 2
+Transaction ID : 2
+Begin time     : Mon 06 Jul 2026 09:17:34 PM CDT
+Begin rpmdb    : f43b4b5cedadfb33f2189c0394f8605725261fa2a3b07a8c1d10ef56c8d27581
+End time       : Mon 06 Jul 2026 09:17:34 PM CDT (0 seconds)
+End rpmdb      : 5c102a0d1149486e5d4825067c7edd7dabc16bb0a42fdde6fbd332880e608f47
+User           :  <tobiko>
+Return-Code    : Success
+Releasever     : 9
+Command Line   : update tzdata
+Persistence    : Persist
+Comment        : 
+Packages Altered:
+    Upgrade  tzdata-2026b-1.el9_8.noarch @baseos
+    Upgraded tzdata-2026a-1.el9.noarch   @@System
+```
+info flag shows which user ended up running the command
